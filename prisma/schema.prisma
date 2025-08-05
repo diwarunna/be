@@ -1,0 +1,41 @@
+enum UploadStatus {
+  inprogress
+  failed
+  done
+}
+
+model UploadProcess {
+  id        Int          @id @default(autoincrement())
+  filename  String
+  status    UploadStatus @default(inprogress)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Product {
+  id           Int     @id @default(autoincrement())
+  name         String
+  description  String
+  brand        String
+  category     String
+  price        String
+  currency     String
+  stock        String
+  ean          String
+  color        String
+  size         String
+  availability String
+  internal_id   String
+}
